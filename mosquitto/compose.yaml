@@ -1,0 +1,18 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: mosquitto
+    restart: unless-stopped
+
+    ports:
+      - "192.168.10.15:1883:1883"
+      - "192.168.10.15:8883:8883"
+
+    volumes:
+      - ./config:/mosquitto/config
+      - ./data:/mosquitto/data
+      - ./log:/mosquitto/log
+      - /etc/ssl/horck.net:/etc/ssl/horck.net:ro
+
+    security_opt:
+      - no-new-privileges:true

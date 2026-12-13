@@ -1,0 +1,8 @@
+# Secrets
+config/passwordfile
+
+# Persistent MQTT data
+data/
+
+# Logs
+log/

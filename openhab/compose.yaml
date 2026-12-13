@@ -1,0 +1,26 @@
+services:
+  openhab:
+    image: openhab/openhab:5.2.3
+    container_name: openhab
+    restart: unless-stopped
+
+    network_mode: host
+
+    environment:
+      USER_ID: "9001"
+      GROUP_ID: "9001"
+      CRYPTO_POLICY: unlimited
+      TZ: Europe/Berlin
+      MQTT_USERNAME: ${MQTT_USERNAME}
+      MQTT_PASSWORD: ${MQTT_PASSWORD}
+      EXTRA_JAVA_OPTS: >-
+        -Dorg.jupnp.network.useInterfaces=enp1s0
+        -Dorg.jupnp.network.useAddresses=192.168.10.15
+
+    volumes:
+      - ./conf:/openhab/conf
+      - ./userdata:/openhab/userdata
+      - ./addons:/openhab/addons
+
+    security_opt:
+      - no-new-privileges:true
