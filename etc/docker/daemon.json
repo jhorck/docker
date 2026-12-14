@@ -1,1 +1,5 @@
-/etc/docker/daemon.json
+{
+  "log-driver": "local",
+  "live-restore": true,
+  "storage-driver": "overlay2"
+}
