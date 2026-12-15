@@ -122,14 +122,7 @@ sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin dock
 ```
 ## Use docker logdriver
 ```console
-sudo tee /etc/docker/daemon.json <<EOF
-{
-  "log-driver": "local",
-  "live-restore": true,
-  "storage-driver": "overlay2"
-}
-EOF
-
+sudo cp /opt/docker/etc/docker/daemon.json /etc/docker/daemon.json
 sudo usermod -aG docker $USER
 #docker run hello-world
 ```
@@ -167,4 +160,79 @@ sudo chown root:1883 /etc/ssl/horck.net
 sudo chmod 750 /etc/ssl/horck.net
 
 rm /home/john/fullchain.pem /home/john/privkey.pem
+```
+# Automatic certificate updates
+```console
+sudo adduser --disabled-password --gecos "" certsync
+sudo install -d -o certsync -g certsync -m 700 \
+  /home/certsync/.ssh
+
+sudo install -d -o certsync -g certsync -m 700 \
+  /home/certsync/incoming
+
+sudo deluser certsync users
+```
+Check:
+```console
+sudo ls -ld /home/certsync \
+  /home/certsync/.ssh \
+  /home/certsync/incoming
+
+id certsync
+```
+On router:
+```console
+mkdir -p /root/.ssh
+chmod 700 /root/.ssh
+
+dropbearkey -t ed25519 \
+  -f /root/.ssh/certsync_ed25519
+
+# And copy the public code: ssh-ed25519 AAAA..
+```
+On docker server:
+```console
+sudo install -o certsync -g certsync -m 600 \
+  /dev/null /home/certsync/.ssh/authorized_keys
+
+echo 'ssh-ed25519 AAAA.. root@router' \
+  | sudo tee -a /home/certsync/.ssh/authorized_keys > /dev/null
+
+#check rights:
+#sudo ls -la /home/certsync/.ssh/
+```
+On router:
+```console
+chmod 600 /root/.ssh/certsync_ed25519
+
+ssh -i /root/.ssh/certsync_ed25519 \
+  certsync@192.168.10.15 \
+  'id'
+```
+On docker server:
+```console
+sudo cp /opt/docker/usr/local/sbin/install-horck-certificates /usr/local/sbin/install-horck-certificates
+sudo chmod 750 /usr/local/sbin/install-horck-certificates
+sudo chown root:root /usr/local/sbin/install-horck-certificates
+
+sudo visudo -f /etc/sudoers.d/certsync
+#add:
+certsync ALL=(root) NOPASSWD: /usr/local/sbin/install-horck-certificates
+
+#check:
+sudo visudo -c
+```
+Test on router:
+```console
+scp -i /root/.ssh/certsync_ed25519 \
+  /etc/acme/horck.net_ecc/fullchain.cer \
+  certsync@192.168.10.15:/home/certsync/incoming/fullchain.pem
+
+scp -i /root/.ssh/certsync_ed25519 \
+  /etc/acme/horck.net_ecc/horck.net.key \
+  certsync@192.168.10.15:/home/certsync/incoming/privkey.pem
+```
+Next on docker server:
+```console
+sudo -u certsync sudo /usr/local/sbin/install-horck-certificates
 ```
