@@ -236,3 +236,65 @@ Next on docker server:
 ```console
 sudo -u certsync sudo /usr/local/sbin/install-horck-certificates
 ```
+
+# NFS share
+On docker server:
+```console
+sudo apt update
+sudo apt install nfs-kernel-server ktls-utils
+
+sudo systemctl enable --now tlshd
+
+#check
+#systemctl status tlshd
+```
+On client:
+```console
+sudo apt update
+sudo apt install nfs-common ktls-utils
+
+sudo systemctl enable --now tlshd
+
+#check
+#systemctl status tlshd
+```
+Add config
+```console
+sudo vi /etc/exports
+#add
+/opt/docker 192.168.10.142(rw,sync,fsid=0,no_subtree_check,root_squash,xprtsec=tls)
+
+sudo vi /etc/nfs.conf
+#change
+[nfsd]
+vers3=n
+vers4=y
+vers4.0=n
+vers4.1=y
+vers4.2=y
+udp=n
+tcp=y
+```
+Activate export
+```console
+sudo exportfs -rav
+
+sudo exportfs -v
+
+sudo systemctl restart nfs-kernel-server
+sudo systemctl status nfs-kernel-server --no-pager
+```
+Mount
+```console
+sudo umount /mnt
+sudo mkdir -p /mnt/docker
+
+#grep -nE 'nfs|docker' /etc/fstab
+
+sudo vi /etc/fstab
+#add
+docker.horck.net:/ /mnt/docker nfs4 vers=4.1,proto=tcp,sec=sys,xprtsec=tls,_netdev,nofail,x-systemd.automount 0 0
+
+sudo systemctl daemon-reload
+sudo systemctl start mnt-docker.automount
+```

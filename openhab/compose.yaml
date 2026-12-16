@@ -13,6 +13,7 @@ services:
       TZ: Europe/Berlin
       MQTT_USERNAME: ${MQTT_USERNAME}
       MQTT_PASSWORD: ${MQTT_PASSWORD}
+      HUE_APPLICATION_KEY: ${HUE_APPLICATION_KEY}
       EXTRA_JAVA_OPTS: >-
         -Dorg.jupnp.network.useInterfaces=enp1s0
         -Dorg.jupnp.network.useAddresses=192.168.10.15

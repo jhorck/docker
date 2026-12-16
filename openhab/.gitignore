@@ -3,6 +3,7 @@
 
 # Runtime data
 userdata/
+addons/
 
 # Temporary files
 *.log
