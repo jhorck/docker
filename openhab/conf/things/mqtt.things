@@ -1,7 +1,0 @@
-Bridge mqtt:broker:mosquitto "Mosquitto MQTT Broker" [
-    host="mqtt.horck.net",
-    port=8883,
-    secure=true,
-    username="${ENV:MQTT_USERNAME}",
-    password="${ENV:MQTT_PASSWORD}"
-]

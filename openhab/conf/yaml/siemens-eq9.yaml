@@ -1,0 +1,106 @@
+version: 1
+things:
+  homeconnectdirect:coffeemaker:siemens-ti9578x1de-68a40e5e7bbf:
+    label: Siemens EQ.9
+    config:
+      haId: SIEMENS-TI9578X1DE-68A40E5E7BBF
+      address: 192.168.90.214
+      connectionRetryDelay: 1
+    # Built-in channels (power, operation state, process phase, cleaning/descaling/water filter
+    # countdowns, water tank/drip tray/beans alerts, programs) are added by the binding.
+    # The channels below are dynamic channels for values from the device's FeatureMapping
+    # (userdata/homeconnectdirect/profiles/SIEMENS-TI9578X1DE-68A40E5E7BBF_FeatureMapping.xml).
+    channels:
+      # Beverage counters
+      counter-ristretto-espresso:
+        type: number
+        label: Ristretto/Espresso Counter
+        config:
+          valueKey: ConsumerProducts.CoffeeMaker.Status.BeverageCounterRistrettoEspresso
+      counter-coffee:
+        type: number
+        label: Coffee Counter
+        config:
+          valueKey: ConsumerProducts.CoffeeMaker.Status.BeverageCounterCoffee
+      counter-coffee-and-milk:
+        type: number
+        label: Coffee and Milk Counter
+        config:
+          valueKey: ConsumerProducts.CoffeeMaker.Status.BeverageCounterCoffeeAndMilk
+      counter-frothy-milk:
+        type: number
+        label: Frothy Milk Counter
+        config:
+          valueKey: ConsumerProducts.CoffeeMaker.Status.BeverageCounterFrothyMilk
+      counter-hot-milk:
+        type: number
+        label: Hot Milk Counter
+        config:
+          valueKey: ConsumerProducts.CoffeeMaker.Status.BeverageCounterHotMilk
+      counter-hot-water:
+        type: number
+        label: Hot Water Counter
+        config:
+          valueKey: ConsumerProducts.CoffeeMaker.Status.BeverageCounterHotWater
+          unit: ml
+      counter-powder-coffee:
+        type: number
+        label: Powder Coffee Counter
+        config:
+          valueKey: ConsumerProducts.CoffeeMaker.Status.BeverageCounterPowderCoffee
+
+      # Status
+      last-selected-beverage:
+        type: string
+        label: Last Selected Beverage
+        config:
+          valueKey: ConsumerProducts.CoffeeMaker.Status.LastSelectedBeverage
+      local-control-active:
+        type: switch
+        label: Local Control Active
+        config:
+          valueKey: BSH.Common.Status.LocalControlActive
+      door-open:
+        type: enum-switch
+        label: Door Open
+        config:
+          valueKey: BSH.Common.Status.DoorState
+          onValue: Open
+      wifi-signal-strength:
+        type: number
+        label: WiFi Signal Strength
+        config:
+          valueKey: BSH.Common.Status.WiFiSignalStrength
+          unit: dBm
+
+      # Settings
+      child-lock:
+        type: switch
+        label: Child Lock
+        config:
+          valueKey: BSH.Common.Setting.ChildLock
+      cup-warmer:
+        type: switch
+        label: Cup Warmer
+        config:
+          valueKey: ConsumerProducts.CoffeeMaker.Setting.CupWarmer
+      display-brightness:
+        type: number
+        label: Display Brightness
+        config:
+          valueKey: ConsumerProducts.CoffeeMaker.Setting.BrightnessDisplay
+      switch-off-after:
+        type: string
+        label: Switch Off After
+        config:
+          valueKey: ConsumerProducts.CoffeeMaker.Setting.SwitchOffAfter
+      water-hardness:
+        type: string
+        label: Water Hardness
+        config:
+          valueKey: ConsumerProducts.CoffeeMaker.Setting.WaterHardness
+      default-bean-container:
+        type: string
+        label: Default Bean Container
+        config:
+          valueKey: ConsumerProducts.CoffeeMaker.Setting.DefaultBeanContainerSelection

@@ -1,0 +1,84 @@
+version: 1
+things:
+  homeconnectdirect:oven:siemens-cm676g0s6-68a40e22ea2e:
+    label: Siemens Oven
+    config:
+      haId: SIEMENS-CM676G0S6-68A40E22EA2E
+      address: 192.168.90.108
+      connectionRetryDelay: 1
+    # Built-in channels (power, operation state, child lock, programs, program progress,
+    # remaining program time, duration, setpoint temperature) are added by the binding.
+    # The channels below are dynamic channels for values from the device's FeatureMapping
+    # (userdata/homeconnectdirect/profiles/SIEMENS-CM676G0S6-68A40E22EA2E_FeatureMapping.xml).
+    channels:
+      # Status
+      current-cavity-temperature:
+        type: number
+        label: Current Cavity Temperature
+        config:
+          valueKey: Cooking.Oven.Status.CurrentCavityTemperature
+          unit: °C
+      elapsed-program-time:
+        type: number
+        label: Elapsed Program Time
+        config:
+          valueKey: BSH.Common.Option.ElapsedProgramTime
+          unit: s
+      door-open:
+        type: enum-switch
+        label: Door Open
+        config:
+          valueKey: BSH.Common.Status.DoorState
+          onValue: Open
+      door-locked:
+        type: enum-switch
+        label: Door Locked
+        config:
+          valueKey: BSH.Common.Status.DoorState
+          onValue: Locked
+      interior-illumination:
+        type: switch
+        label: Interior Illumination
+        config:
+          valueKey: BSH.Common.Status.InteriorIlluminationActive
+      remote-control-active:
+        type: switch
+        label: Remote Control Active
+        config:
+          valueKey: BSH.Common.Status.RemoteControlActive
+      local-control-active:
+        type: switch
+        label: Local Control Active
+        config:
+          valueKey: BSH.Common.Status.LocalControlActive
+      wifi-signal-strength:
+        type: number
+        label: WiFi Signal Strength
+        config:
+          valueKey: BSH.Common.Status.WiFiSignalStrength
+          unit: dBm
+
+      # Options
+      fast-preheat:
+        type: switch
+        label: Fast Preheat
+        config:
+          valueKey: Cooking.Oven.Option.FastPreHeat
+
+      # Settings
+      alarm-clock:
+        type: number
+        label: Alarm Clock
+        config:
+          valueKey: BSH.Common.Setting.AlarmClock
+          unit: s
+      display-brightness:
+        type: number
+        label: Display Brightness
+        config:
+          valueKey: Cooking.Oven.Setting.DisplayBrightness
+      sabbath-mode:
+        type: switch
+        label: Sabbath Mode
+        config:
+          valueKey: Cooking.Oven.Setting.SabbathMode

@@ -1,0 +1,26 @@
+version: 1
+things:
+  # Amazon account bridge, log in at https://openhab.horck.net/amazonechocontrol/account1
+  amazonechocontrol:account:account1:
+    isBridge: true
+    label: Amazon Account
+    location: Accounts
+    config:
+      discoverSmartHome: 2
+      pollingIntervalSmartHomeAlexa: 30
+      pollingIntervalSmartSkills: 120
+  amazonechocontrol:echo:account1:echo1:
+    bridge: amazonechocontrol:account:account1
+    label: Echo
+    config:
+      serialNumber: G2A0RF037481072S
+  amazonechocontrol:echo:account1:echo2:
+    bridge: amazonechocontrol:account:account1
+    label: Echo Dot
+    config:
+      serialNumber: G090U509908215HH
+  amazonechocontrol:wha:account1:wha1:
+    bridge: amazonechocontrol:account:account1
+    label: Amazon Überall
+    config:
+      serialNumber: 76cf071efcbc47999c25a9de0dbd8f8d

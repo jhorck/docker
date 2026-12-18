@@ -1,0 +1,88 @@
+version: 1
+things:
+  mqtt:topic:gastherme:gastherme:
+    bridge: mqtt:broker:mosquitto
+    label: Gastherme
+    channels:
+      gastherme_flamme:
+        type: switch
+        label: Flamme
+        config:
+          stateTopic: therme/flamme
+          "off": "0"
+          "on": "1"
+      gastherme_pumpe:
+        type: switch
+        label: Pumpe
+        config:
+          stateTopic: therme/pumpe
+          "off": "0"
+          "on": "1"
+      gastherme_speicherladung:
+        type: switch
+        label: Speicherladung
+        config:
+          stateTopic: therme/speicherladung
+          "off": "0"
+          "on": "1"
+      gastherme_winterbetrieb:
+        type: switch
+        label: Winterbetrieb
+        config:
+          stateTopic: therme/winterbetrieb
+          "off": "0"
+          "on": "1"
+      gastherme_heizbetrieb:
+        type: switch
+        label: Heizbetrieb
+        config:
+          stateTopic: regler/heizbetrieb
+          "off": "0"
+          "on": "1"
+      gastherme_stoerungsmeldung:
+        type: number
+        label: Störungsmeldung
+        config:
+          stateTopic: therme/störungsmeldung
+      gastherme_aussentemperatur:
+        type: number
+        label: Aussentemperatur
+        config:
+          stateTopic: therme/außentemperatur
+          unit: °C
+      gastherme_speichertemperatur_ist:
+        type: number
+        label: Speichertemperatur ist
+        config:
+          stateTopic: therme/speichertemperatur/ist
+          unit: °C
+      gastherme_speichertemperatur_soll:
+        type: number
+        label: Speichertemperatur soll
+        config:
+          stateTopic: regler/speichertemperatur/soll
+          unit: °C
+      gastherme_speichertemperatur_max:
+        type: number
+        label: Speichertemperatur max
+        config:
+          stateTopic: therme/speichertemperatur/max
+          unit: °C
+      gastherme_vorlauftemperatur_ist:
+        type: number
+        label: Vorlauftemperatur ist
+        config:
+          stateTopic: therme/vorlauftemperatur/ist
+          unit: °C
+      gastherme_vorlauftemperatur_soll:
+        type: number
+        label: Vorlauftemperatur soll
+        config:
+          stateTopic: regler/vorlauftemperatur/soll
+          unit: °C
+      gastherme_vorlauftemperatur_max:
+        type: number
+        label: Vorlauftemperatur max
+        config:
+          stateTopic: therme/vorlauftemperatur/max
+          unit: °C

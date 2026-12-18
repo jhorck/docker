@@ -1,0 +1,286 @@
+# openhab> openhab:hue hue:bridge-api2:1 applicationkey
+# openhab> openhab:hue hue:bridge-api2:1 things
+
+version: 1
+things:
+  hue:bridge-api2:001788fffe7b3d8f:
+    isBridge: true
+    label: Philips hue
+    config:
+      ipAddress: 192.168.10.107
+      applicationKey: "${ENV:HUE_APPLICATION_KEY}"
+
+  # Zone things
+  hue:zone:001788fffe7b3d8f:ac101640-4e35-4619-bf80-bfe6622d1102: # Zone idV1:/groups/12
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Aanrecht
+    config:
+      resourceId: ac101640-4e35-4619-bf80-bfe6622d1102
+  hue:zone:001788fffe7b3d8f:c5fddc20-c699-4eef-9497-9130cbdec954: # Zone idV1:/groups/17
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Terrasse
+    config:
+      resourceId: c5fddc20-c699-4eef-9497-9130cbdec954
+
+  # Room things
+  hue:room:001788fffe7b3d8f:874e20ec-f227-4e4a-a13b-c4827d90b6f2: # Room
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Achtertuin
+    config:
+      resourceId: 874e20ec-f227-4e4a-a13b-c4827d90b6f2
+  hue:room:001788fffe7b3d8f:d2502929-d477-4c6e-9566-65d4dad6c84d: # Room idV1:/groups/5
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Eettafel
+    config:
+      resourceId: d2502929-d477-4c6e-9566-65d4dad6c84d
+  hue:room:001788fffe7b3d8f:5f49a29a-d28d-4881-b9d0-f26330e3af4d: # Room idV1:/groups/7
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Jorn
+    config:
+      resourceId: 5f49a29a-d28d-4881-b9d0-f26330e3af4d
+  hue:room:001788fffe7b3d8f:bffeb807-3dd1-4c03-86aa-700ebf707252: # Room idV1:/groups/4
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Kerstverlichting
+    config:
+      resourceId: bffeb807-3dd1-4c03-86aa-700ebf707252
+  hue:room:001788fffe7b3d8f:ef8937fd-5826-4ca6-98eb-bad91f684411: # Room idV1:/groups/3
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Küche
+    config:
+      resourceId: ef8937fd-5826-4ca6-98eb-bad91f684411
+  hue:room:001788fffe7b3d8f:10102b4d-ad0e-4233-8c5c-3a6241e281ca: # Room idV1:/groups/9
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Lars
+    config:
+      resourceId: 10102b4d-ad0e-4233-8c5c-3a6241e281ca
+  hue:room:001788fffe7b3d8f:056a8ba3-b484-4820-a67a-919ad55d3c88: # Room idV1:/groups/8
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Overloop
+    config:
+      resourceId: 056a8ba3-b484-4820-a67a-919ad55d3c88
+  hue:room:001788fffe7b3d8f:723dcd63-9415-472a-8aea-3c109d39fece: # Room idV1:/groups/16
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Terrassenüberdachung
+    config:
+      resourceId: 723dcd63-9415-472a-8aea-3c109d39fece
+  hue:room:001788fffe7b3d8f:8ef476d9-97eb-44ab-95ba-08aca7a15203: # Room idV1:/groups/2
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Wohnzimmer
+    config:
+      resourceId: 8ef476d9-97eb-44ab-95ba-08aca7a15203
+  hue:room:001788fffe7b3d8f:b73e6460-8932-4ee7-8368-8ea89d334e2e: # Room idV1:/groups/13
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Zolder
+    config:
+      resourceId: b73e6460-8932-4ee7-8368-8ea89d334e2e
+
+  # Device things
+  hue:device:001788fffe7b3d8f:883cecd6-d460-40db-9c1a-40115d51838e: # Hue ambiance spot idV1:/lights/31
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Aanrecht 1
+    config:
+      resourceId: 883cecd6-d460-40db-9c1a-40115d51838e
+  hue:device:001788fffe7b3d8f:420ebcae-b4de-4981-95c3-3f04aff66af7: # Hue ambiance spot idV1:/lights/29
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Aanrecht 2
+    config:
+      resourceId: 420ebcae-b4de-4981-95c3-3f04aff66af7
+  hue:device:001788fffe7b3d8f:1e488297-2550-4cbd-aa20-379baa287963: # Hue ambiance spot idV1:/lights/30
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Aanrecht 3
+    config:
+      resourceId: 1e488297-2550-4cbd-aa20-379baa287963
+  hue:device:001788fffe7b3d8f:90927fdf-8e4d-42cc-a1e9-3535f8bcebf8: # LivingColors idV1:/lights/1
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Color light 1
+    config:
+      resourceId: 90927fdf-8e4d-42cc-a1e9-3535f8bcebf8
+  hue:device:001788fffe7b3d8f:d03c25c9-a5d4-460e-b088-3d23d996bfe0: # Hue ambiance spot idV1:/lights/37
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Eettafel 1
+    config:
+      resourceId: d03c25c9-a5d4-460e-b088-3d23d996bfe0
+  hue:device:001788fffe7b3d8f:9219e801-f747-4bae-88e1-4e8034b626c5: # Hue ambiance spot idV1:/lights/38
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Eettafel 2
+    config:
+      resourceId: 9219e801-f747-4bae-88e1-4e8034b626c5
+  hue:device:001788fffe7b3d8f:7fbcfb9d-fcac-4dde-93ed-b490cd2abc49: # Hue ambiance spot idV1:/lights/39
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Eettafel 3
+    config:
+      resourceId: 7fbcfb9d-fcac-4dde-93ed-b490cd2abc49
+  hue:device:001788fffe7b3d8f:028ed7ed-bedc-47ef-974f-221fb9356bb5: # Hue wall switch module idV1:/sensors/41
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Eettafel schakelaar
+    config:
+      resourceId: 028ed7ed-bedc-47ef-974f-221fb9356bb5
+  hue:device:001788fffe7b3d8f:60322c86-8db6-4592-bb20-fa61dbaf3a28: # Friends of Hue Switch idV1:/sensors/33
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Friends of Hue Switch 1
+    config:
+      resourceId: 60322c86-8db6-4592-bb20-fa61dbaf3a28
+  hue:device:001788fffe7b3d8f:39492dfc-5084-41a7-9c02-8935ea1a6a03: # Hue Smart plug idV1:/lights/41
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Hue Smart plug 1
+    config:
+      resourceId: 39492dfc-5084-41a7-9c02-8935ea1a6a03
+  hue:device:001788fffe7b3d8f:cfaa342a-ee22-4f12-bbd3-467efdb0e9aa: # Hue Smart plug idV1:/lights/47
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Hue Smart plug 2
+    config:
+      resourceId: cfaa342a-ee22-4f12-bbd3-467efdb0e9aa
+  hue:device:001788fffe7b3d8f:412492c4-1108-4318-9991-e79738e6d769: # Hue lightstrip outdoor idV1:/lights/42
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Hue lightstrip outdoor 1
+    config:
+      resourceId: 412492c4-1108-4318-9991-e79738e6d769
+  hue:device:001788fffe7b3d8f:9a1f95ec-8e83-45d0-ac1e-03b37ef8c8ed: # Hue tap switch idV1:/sensors/3
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Hue tap switch 1
+    config:
+      resourceId: 9a1f95ec-8e83-45d0-ac1e-03b37ef8c8ed
+  hue:device:001788fffe7b3d8f:897f45a9-ac56-4192-82e6-cda1f2b6b484: # Hue color lamp idV1:/lights/35
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Jorn 1
+    config:
+      resourceId: 897f45a9-ac56-4192-82e6-cda1f2b6b484
+  hue:device:001788fffe7b3d8f:da2c513f-8665-4add-9111-93c58cac5eeb: # Hue dimmer switch idV1:/sensors/10
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Jorn's schakelaar
+    config:
+      resourceId: da2c513f-8665-4add-9111-93c58cac5eeb
+  hue:device:001788fffe7b3d8f:aef04f78-1ad2-4c81-9c3d-a8cb3e351de9: # LivingWhites Plug idV1:/lights/6
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Kerstboom
+    config:
+      resourceId: aef04f78-1ad2-4c81-9c3d-a8cb3e351de9
+  hue:device:001788fffe7b3d8f:9408a31c-ceac-42f9-ae33-0dd05c1d1056: # Hue Smart plug idV1:/lights/48
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Kerstverlichting 1
+    config:
+      resourceId: 9408a31c-ceac-42f9-ae33-0dd05c1d1056
+  hue:device:001788fffe7b3d8f:0e38d569-5fff-4e7c-b462-59d3d6e32ee9: # Hue Smart plug idV1:/lights/49
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Kerstverlichting 2
+    config:
+      resourceId: 0e38d569-5fff-4e7c-b462-59d3d6e32ee9
+  hue:device:001788fffe7b3d8f:9fe2c845-ebb6-4c76-bcb7-bbedc3f16a55: # LivingColors idV1:/lights/4
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Lamp klok
+    config:
+      resourceId: 9fe2c845-ebb6-4c76-bcb7-bbedc3f16a55
+  hue:device:001788fffe7b3d8f:8d319df1-602f-4132-b45a-f53f549ada3d: # Hue color lamp idV1:/lights/34
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Lars 1
+    config:
+      resourceId: 8d319df1-602f-4132-b45a-f53f549ada3d
+  hue:device:001788fffe7b3d8f:e17e6f42-539a-4bba-bdfa-488f086df8d4: # Hue dimmer switch idV1:/sensors/13
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Lars schakelaar
+    config:
+      resourceId: e17e6f42-539a-4bba-bdfa-488f086df8d4
+  hue:device:001788fffe7b3d8f:9dea8204-a1e3-4b6f-a4e3-436c3a948cff: # Dimmable light idV1:/lights/45
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Muur 1
+    config:
+      resourceId: 9dea8204-a1e3-4b6f-a4e3-436c3a948cff
+  hue:device:001788fffe7b3d8f:98957809-acc4-4303-ac09-4adb1d50195e: # Dimmable light idV1:/lights/46
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Muur 2
+    config:
+      resourceId: 98957809-acc4-4303-ac09-4adb1d50195e
+  hue:device:001788fffe7b3d8f:8e80e1f4-e1a8-4b54-9df8-9a85eac4ca51: # Dimmable light idV1:/lights/44
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Muur 3
+    config:
+      resourceId: 8e80e1f4-e1a8-4b54-9df8-9a85eac4ca51
+  hue:device:001788fffe7b3d8f:c58024ba-4662-499b-813c-7e641820b8eb: # On/Off plug idV1:/lights/40
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: On/Off plug 1
+    config:
+      resourceId: c58024ba-4662-499b-813c-7e641820b8eb
+  hue:device:001788fffe7b3d8f:de971104-ae33-4bff-ac43-db9370831198: # Dimmable light idV1:/lights/43
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Overkapping 1
+    config:
+      resourceId: de971104-ae33-4bff-ac43-db9370831198
+  hue:device:001788fffe7b3d8f:d3ef8427-1163-410a-8925-e5df93acc5cc: # Hue color lamp idV1:/lights/36
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Overloop 1
+    config:
+      resourceId: d3ef8427-1163-410a-8925-e5df93acc5cc
+  hue:device:001788fffe7b3d8f:ff986c72-72d3-4d11-98cf-89bb1bbd8d59: # Hue motion sensor idV1:/sensors/5
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Overloop sensor
+    config:
+      resourceId: ff986c72-72d3-4d11-98cf-89bb1bbd8d59
+  hue:device:001788fffe7b3d8f:f3b7fafd-d3e4-4873-8480-96ad0d5c34e9: # LivingWhites Plug idV1:/lights/5
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Raam voor
+    config:
+      resourceId: f3b7fafd-d3e4-4873-8480-96ad0d5c34e9
+  hue:device:001788fffe7b3d8f:b9fa9384-25a9-4555-ae2e-a046a99b15fc: # LivingWhites Plug idV1:/lights/3
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Schuur
+    config:
+      resourceId: b9fa9384-25a9-4555-ae2e-a046a99b15fc
+  hue:device:001788fffe7b3d8f:9cb30ba2-d0f6-4dfe-836e-bd69440116bb: # Hue color lamp idV1:/lights/2
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: TV Links
+    config:
+      resourceId: 9cb30ba2-d0f6-4dfe-836e-bd69440116bb
+  hue:device:001788fffe7b3d8f:dc026d29-9301-4236-aea7-8c68a87b1f15: # Hue color lamp idV1:/lights/27
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: TV Rechts
+    config:
+      resourceId: dc026d29-9301-4236-aea7-8c68a87b1f15
+  hue:device:001788fffe7b3d8f:3a7f847b-e823-4194-9878-b9fcf37e9a87: # Hue outdoor motion sensor idV1:/sensors/17
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Terrasse sensor
+    config:
+      resourceId: 3a7f847b-e823-4194-9878-b9fcf37e9a87
+  hue:device:001788fffe7b3d8f:78a563de-bfc1-4ecc-8613-dca0529fcad6: # Extended color light idV1:/lights/25
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Vloerlamp kleur
+    config:
+      resourceId: 78a563de-bfc1-4ecc-8613-dca0529fcad6
+  hue:device:001788fffe7b3d8f:086e6248-44b1-48d3-a77b-9ba6b872ef49: # Dimmable light idV1:/lights/26
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Vloerlamp wit
+    config:
+      resourceId: 086e6248-44b1-48d3-a77b-9ba6b872ef49
+  hue:device:001788fffe7b3d8f:0e26d6a4-53bb-40c8-b17e-d980a32baadb: # Dimmable light idV1:/lights/50
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Waskelder
+    config:
+      resourceId: 0e26d6a4-53bb-40c8-b17e-d980a32baadb
+  hue:device:001788fffe7b3d8f:f575ec93-227e-4595-8c19-963d55875475: # Extended color light
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Schuur boven
+    config:
+      resourceId: f575ec93-227e-4595-8c19-963d55875475
+  hue:device:001788fffe7b3d8f:7663e143-ad5a-48d5-9caa-bc567ad5c04a: # Color temperature light
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Schuur overkapping
+    config:
+      resourceId: 7663e143-ad5a-48d5-9caa-bc567ad5c04a
+
+  # Unused atm.
+  hue:device:001788fffe7b3d8f:3b09ec39-1b69-4175-98c5-28f35207cc2f: # Extended color light
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Gledopto2
+    config:
+      resourceId: 3b09ec39-1b69-4175-98c5-28f35207cc2f
+  hue:device:001788fffe7b3d8f:80ce746f-79b9-425e-be92-7609681138c9: # Color temperature light
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: Schuur voor
+    config:
+      resourceId: 80ce746f-79b9-425e-be92-7609681138c9
+
+  # Bridge home things
+  hue:zone:001788fffe7b3d8f:f4709117-9075-4db0-9624-eec7b1991e89: # Zone idV1:/groups/0
+    bridge: hue:bridge-api2:001788fffe7b3d8f
+    label: All lights
+    config:
+      resourceId: f4709117-9075-4db0-9624-eec7b1991e89
