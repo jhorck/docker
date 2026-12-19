@@ -8,3 +8,12 @@ addons/
 # Temporary files
 *.log
 *.tmp
+
+# Default untouched directories and files
+readme.txt
+conf/html/
+conf/services/addons.cfg
+conf/services/basicui.cfg
+conf/services/rrd4j.cfg
+conf/sounds/
+

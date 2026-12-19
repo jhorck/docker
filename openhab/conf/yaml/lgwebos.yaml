@@ -1,0 +1,8 @@
+version: 1
+things:
+  lgwebos:WebOSTV:tv:
+    label: LG TV
+    config:
+      host: 192.168.10.152
+      key: "${ENV:LGWEBOS_KEY}"
+      macAddress: 20:17:42:54:61:16

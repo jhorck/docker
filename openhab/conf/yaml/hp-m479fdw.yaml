@@ -1,0 +1,14 @@
+version: 1
+things:
+  hpprinter:printer:hp-m479fdw:
+    label: HP Color LaserJet Pro M479fdw
+    config:
+      ipAddress: 192.168.10.228
+      usageInterval: 30
+      statusInterval: 4
+  ipp:printer:hp-m479fdw:
+    label: HP Color LaserJet Pro M479fdw (IPP)
+    config:
+      name: HP Color LaserJet Pro M479fdw
+      url: http://192.168.10.228:631/ipp/print
+      refresh: 60

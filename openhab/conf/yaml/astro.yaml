@@ -1,0 +1,13 @@
+version: 1
+things:
+  # geolocation matches the system location (Settings > Regional Settings)
+  astro:sun:home:
+    label: Sun
+    config:
+      geolocation: 52.121562,6.914322
+      interval: 300
+  astro:moon:home:
+    label: Moon
+    config:
+      geolocation: 52.121562,6.914322
+      interval: 300
